@@ -217,6 +217,7 @@ void ClientPutInServer(edict_t* pEntity)
 }
 
 #include "voice_gamemgr.h"
+#include "cs2hl_econ.h"
 extern CVoiceGameMgr g_VoiceGameMgr;
 
 
@@ -524,6 +525,29 @@ void ClientCommand(edict_t* pEntity)
 	else if (FStrEq(pcmd, "fullupdate"))
 	{
 		player->ForceClientDllUpdate();
+	}
+	else if (FStrEq(pcmd, "buy"))
+	{
+		if (CMD_ARGC() >= 2)
+		{
+			CS2HL_OnClientBuy(player, atoi(CMD_ARGV(1)));
+		}
+	}
+	else if (FStrEq(pcmd, "cs2hl_mode"))
+	{
+		if (CMD_ARGC() >= 2)
+		{
+			CS2HL_SetMode(player, atoi(CMD_ARGV(1)));
+		}
+	}
+	else if (FStrEq(pcmd, "cs2hl_money"))
+	{
+		if (0 != g_psv_cheats->value && CMD_ARGC() >= 2)
+		{
+			const int money = atoi(CMD_ARGV(1));
+			player->m_iMoney = money < 0 ? 0 : money;
+			CS2HL_SendMoney(player, 0);
+		}
 	}
 	else if (FStrEq(pcmd, "give"))
 	{

@@ -43,18 +43,16 @@ target_include_directories(client PRIVATE
 	../game_shared
 	../public
 	../pm_shared
-	../engine
-	../utils/vgui/include)
+	../engine)
 
 target_compile_definitions(client PRIVATE
 	CLIENT_DLL
-	HL_DLL)
+	HL_DLL
+	NO_VGUI)
 
 target_link_libraries(client PRIVATE
-	vgui
 	$<$<PLATFORM_ID:Windows>:delayimp>
-	$<$<PLATFORM_ID:Windows>:wsock32>
-	SDL2)
+	$<$<PLATFORM_ID:Windows>:wsock32>)
 
 if (UNIX)
 	# Tell the linker to search for vgui.so and SDL2-2.0.so.0 in here
@@ -71,6 +69,7 @@ target_sources(client PRIVATE
 	battery.cpp
 	cdll_int.cpp
 	com_weapons.cpp
+	cs2hl_hud.cpp
 	death.cpp
 	demo.cpp
 	entity.cpp
@@ -92,6 +91,8 @@ target_sources(client PRIVATE
 	in_camera.cpp
 	menu.cpp
 	message.cpp
+	no_vgui_glue.cpp
+	overview.cpp
 	saytext.cpp
 	statusbar.cpp
 	status_icons.cpp
@@ -101,17 +102,7 @@ target_sources(client PRIVATE
 	train.cpp
 	tri.cpp
 	util.cpp
-	vgui_ClassMenu.cpp
-	vgui_CustomObjects.cpp
-	vgui_int.cpp
-	vgui_MOTDWindow.cpp
-	vgui_SchemeManager.cpp
-	vgui_ScorePanel.cpp
-	vgui_SpectatorPanel.cpp
-	vgui_TeamFortressViewport.cpp
-	vgui_teammenu.cpp
 	view.cpp
-	voice_status.cpp
 
 	hl/hl_baseentity.cpp
 	hl/hl_events.cpp
@@ -143,14 +134,6 @@ target_sources(client PRIVATE
 	../dlls/glock.cpp
 
 	../game_shared/filesystem_utils.cpp
-	../game_shared/vgui_checkbutton2.cpp
-	../game_shared/vgui_grid.cpp
-	../game_shared/vgui_helpers.cpp
-	../game_shared/vgui_listbox.cpp
-	../game_shared/vgui_loadtga.cpp
-	../game_shared/vgui_scrollbar2.cpp
-	../game_shared/vgui_slider2.cpp
-	../game_shared/voice_banmgr.cpp
 
 	../pm_shared/pm_debug.cpp
 	../pm_shared/pm_math.cpp

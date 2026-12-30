@@ -33,6 +33,8 @@ target_sources(hl PRIVATE
 	controller.cpp
 	crossbow.cpp
 	crowbar.cpp
+	cs2hl_econ.cpp
+	cs2hl_weapon.cpp
 	defaultai.cpp
 	doors.cpp
 	effects.cpp

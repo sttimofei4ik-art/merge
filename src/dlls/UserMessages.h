@@ -54,5 +54,8 @@ inline int gmsgStatusText = 0;
 inline int gmsgStatusValue = 0;
 
 inline int gmsgWeapons = 0;
+inline int gmsgCS2HLMoney = 0;
+inline int gmsgCS2HLResult = 0;
+inline int gmsgCS2HLMode = 0;
 
 void LinkUserMessages();

@@ -1,12 +1,13 @@
 -m32
--O2
--g
+-Os
 -std=gnu++17
 -w
 -fpermissive
 -fno-strict-aliasing
 -fno-exceptions
 -fno-asynchronous-unwind-tables
+-ffunction-sections
+-fdata-sections
 -DNDEBUG
 -DWIN32
 -D_WINDOWS

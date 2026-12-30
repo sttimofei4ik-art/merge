@@ -19,6 +19,7 @@
 #include "monsters.h"
 #include "weapons.h"
 #include "effects.h"
+#include "cs2hl_econ.h"
 
 #define SF_WAITFORTRIGGER (0x04 | 0x40) // UNDONE: Fix!
 #define SF_NOWRECKAGE 0x08
@@ -194,6 +195,7 @@ void CApache::StartupUse(CBaseEntity* pActivator, CBaseEntity* pCaller, USE_TYPE
 
 void CApache::Killed(entvars_t* pevAttacker, int iGib)
 {
+	CS2HL_OnMonsterKilled(pev, pevAttacker);
 	pev->movetype = MOVETYPE_TOSS;
 	pev->gravity = 0.3;
 

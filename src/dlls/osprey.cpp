@@ -20,6 +20,7 @@
 #include "soundent.h"
 #include "effects.h"
 #include "customentity.h"
+#include "cs2hl_econ.h"
 
 typedef struct
 {
@@ -522,6 +523,7 @@ int COsprey::TakeDamage( entvars_t *pevInflictor, entvars_t *pevAttacker, float 
 
 void COsprey::Killed(entvars_t* pevAttacker, int iGib)
 {
+	CS2HL_OnMonsterKilled(pev, pevAttacker);
 	pev->movetype = MOVETYPE_TOSS;
 	pev->gravity = 0.3;
 	pev->velocity = m_velocity;

@@ -40,6 +40,7 @@
 #include "util.h"
 #include "cbase.h"
 #include "monsters.h"
+#include "cs2hl_econ.h"
 
 
 
@@ -684,6 +685,7 @@ void CLeech::SwimThink()
 
 void CLeech::Killed(entvars_t* pevAttacker, int iGib)
 {
+	CS2HL_OnMonsterKilled(pev, pevAttacker);
 	Vector vecSplatDir;
 	TraceResult tr;
 

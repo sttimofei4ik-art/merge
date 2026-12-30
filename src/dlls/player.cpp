@@ -41,6 +41,8 @@
 #include "hltv.h"
 #include "UserMessages.h"
 #include "client.h"
+#include "cs2hl_shared.h"
+#include "cs2hl_econ.h"
 
 // #define DUCKFIX
 
@@ -112,6 +114,9 @@ TYPEDESCRIPTION CBasePlayer::m_playerSaveData[] =
 		DEFINE_FIELD(CBasePlayer, m_hViewEntity, FIELD_EHANDLE),
 		DEFINE_FIELD(CBasePlayer, m_iHideHUD, FIELD_INTEGER),
 		DEFINE_FIELD(CBasePlayer, m_iFOV, FIELD_INTEGER),
+		DEFINE_FIELD(CBasePlayer, m_iMoney, FIELD_INTEGER),
+		DEFINE_FIELD(CBasePlayer, m_iCS2HLMode, FIELD_INTEGER),
+		DEFINE_FIELD(CBasePlayer, m_bCS2HLEconInit, FIELD_BOOLEAN),
 
 		DEFINE_FIELD(CBasePlayer, m_SndRoomtype, FIELD_INTEGER),
 		// Don't save these. Let the game recalculate the closest env_sound, and continue to use the last room type like it always has.
@@ -3016,7 +3021,16 @@ void CBasePlayer::Spawn()
 
 	m_flNextChatTime = gpGlobals->time;
 
+	m_bCS2HLAllowGive = false;
 	g_pGameRules->PlayerSpawn(this);
+
+	if (!m_bCS2HLEconInit)
+	{
+		m_iMoney = cs2hl::START_MONEY;
+		m_iCS2HLMode = 1;
+		m_bCS2HLEconInit = true;
+	}
+	CS2HL_EnsureLoadout(this);
 }
 
 
@@ -3139,6 +3153,15 @@ bool CBasePlayer::Restore(CRestore& restore)
 	m_bResetViewEntity = true;
 
 	m_bRestored = true;
+	m_bCS2HLAllowGive = false;
+
+	if (!m_bCS2HLEconInit)
+	{
+		m_iMoney = cs2hl::START_MONEY;
+		m_iCS2HLMode = 1;
+		m_bCS2HLEconInit = true;
+	}
+	CS2HL_EnsureLoadout(this);
 
 	return status;
 }
@@ -3390,6 +3413,9 @@ static edict_t* GiveNamedItem_Common(entvars_t* pev, const char* pszName)
 
 void CBasePlayer::GiveNamedItem(const char* szName)
 {
+	if (!m_bCS2HLAllowGive && szName && strncmp(szName, "weapon_", 7) == 0)
+		return;
+
 	auto pent = GiveNamedItem_Common(pev, szName);
 
 	if (!pent)
@@ -3402,6 +3428,9 @@ void CBasePlayer::GiveNamedItem(const char* szName)
 
 void CBasePlayer::GiveNamedItem(const char* szName, int defaultAmmo)
 {
+	if (!m_bCS2HLAllowGive && szName && strncmp(szName, "weapon_", 7) == 0)
+		return;
+
 	auto pent = GiveNamedItem_Common(pev, szName);
 
 	if (!pent)
@@ -3758,6 +3787,9 @@ void CBasePlayer::CheatImpulseCommands(int iImpulse)
 //
 bool CBasePlayer::AddPlayerItem(CBasePlayerItem* pItem)
 {
+	if (!m_bCS2HLAllowGive && pItem && pItem->GetWeaponPtr() != NULL)
+		return false;
+
 	CBasePlayerItem* pInsert;
 
 	pInsert = m_rgpPlayerItems[pItem->iItemSlot()];

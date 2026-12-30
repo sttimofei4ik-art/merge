@@ -21,6 +21,7 @@
 #include "cbase.h"
 #include "monsters.h"
 #include "schedule.h"
+#include "cs2hl_econ.h"
 
 #define BARNACLE_BODY_HEIGHT 44 // how 'tall' the barnacle's model is.
 #define BARNACLE_PULL_SPEED 8
@@ -329,6 +330,7 @@ void CBarnacle::BarnacleThink()
 //=========================================================
 void CBarnacle::Killed(entvars_t* pevAttacker, int iGib)
 {
+	CS2HL_OnMonsterKilled(pev, pevAttacker);
 	CBaseMonster* pVictim;
 
 	pev->solid = SOLID_NOT;

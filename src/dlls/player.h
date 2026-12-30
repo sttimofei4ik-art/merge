@@ -348,6 +348,12 @@ public:
 
 	float m_flNextChatTime;
 
+	// CS2HL economy / mode state
+	int m_iMoney = 0;
+	int m_iCS2HLMode = 1;
+	bool m_bCS2HLEconInit = false;
+	bool m_bCS2HLAllowGive = false;
+
 	void SetPrefsFromUserinfo(char* infobuffer);
 
 	int m_iAutoWepSwitch;

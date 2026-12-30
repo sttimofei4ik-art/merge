@@ -1,7 +1,9 @@
 -m32
 -shared
+-s
 -static-libgcc
 -static-libstdc++
+-Wl,--gc-sections
 -o
 D:/merge/build_out/client.dll
 D:/merge/build_out/obj/client/cl_dll_ammo.o
@@ -73,6 +75,7 @@ D:/merge/build_out/obj/client/pm_shared_pm_math.o
 D:/merge/build_out/obj/client/pm_shared_pm_shared.o
 D:/merge/build_out/obj/client/public_interface.o
 D:/merge/build_out/obj/client/cl_dll_no_vgui_glue.o
+D:/merge/build_out/obj/client/cl_dll_cs2hl_hud.o
 D:/merge/src/lib/public/SDL2.lib
 -lwsock32
 -luser32

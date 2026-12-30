@@ -23,6 +23,7 @@
 #include "schedule.h"
 #include "soundent.h"
 #include "decals.h"
+#include "cs2hl_econ.h"
 
 #define ROACH_IDLE 0
 #define ROACH_BORED 1
@@ -160,6 +161,7 @@ void CRoach::Precache()
 //=========================================================
 void CRoach::Killed(entvars_t* pevAttacker, int iGib)
 {
+	CS2HL_OnMonsterKilled(pev, pevAttacker);
 	pev->solid = SOLID_NOT;
 
 	//random sound

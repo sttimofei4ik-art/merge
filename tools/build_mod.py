@@ -14,8 +14,8 @@ CXX = os.path.join(GCC_DIR, 'g++.exe')
 OUT = os.path.join(ROOT, 'build_out')
 
 NS = '{http://schemas.microsoft.com/developer/msbuild/2003}'
-COMMON_FLAGS = ['-m32', '-O2', '-g', '-std=gnu++17', '-w', '-fpermissive', '-fno-strict-aliasing', '-fno-exceptions',
-                '-fno-asynchronous-unwind-tables', '-DNDEBUG', '-DWIN32', '-D_WINDOWS',
+COMMON_FLAGS = ['-m32', '-Os', '-std=gnu++17', '-w', '-fpermissive', '-fno-strict-aliasing', '-fno-exceptions',
+                '-fno-asynchronous-unwind-tables', '-ffunction-sections', '-fdata-sections', '-DNDEBUG', '-DWIN32', '-D_WINDOWS',
                 '-D_CRT_SECURE_NO_WARNINGS', '-D_MBCS', '-DGNUC']
 
 TARGETS = {
@@ -28,6 +28,7 @@ TARGETS = {
         'includes': ['dlls', 'engine', 'common', 'pm_shared', 'game_shared', 'public'],
         'libs': ['-luser32', '-lkernel32', '-lwinmm', '-lwsock32'],
         'ldflags': ['-Wl,--kill-at', '-Wl,--enable-stdcall-fixup'],
+        'extra': ['dlls/cs2hl_econ.cpp', 'dlls/cs2hl_weapon.cpp'],
     },
     'client': {
         'vcxproj': 'hl_cdll.vcxproj',
@@ -39,7 +40,7 @@ TARGETS = {
         'libs': ['lib/public/SDL2.lib', '-lwsock32', '-luser32', '-lgdi32', '-lwinmm'],
         'ldflags': [],
         'exclude': ['cl_dll/vgui_', 'cl_dll/voice_status.cpp', 'game_shared/vgui_'],
-        'extra': ['cl_dll/no_vgui_glue.cpp'],
+        'extra': ['cl_dll/no_vgui_glue.cpp', 'cl_dll/cs2hl_hud.cpp'],
     },
 }
 
@@ -119,7 +120,7 @@ def build_target(tname, out_dir, jobs=None):
         return False
 
     outfile = os.path.join(out_dir, t['out'])
-    link = [CXX, '-m32', '-shared', '-static-libgcc', '-static-libstdc++', '-o', outfile] + t['ldflags'] + objs
+    link = [CXX, '-m32', '-shared', '-s', '-static-libgcc', '-static-libstdc++', '-Wl,--gc-sections', '-o', outfile] + t['ldflags'] + objs
     if t.get('def_file'):
         link.append(t['def_file'])
     elif t['def']:

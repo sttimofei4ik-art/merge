@@ -324,6 +324,10 @@ void W_Precache()
 	// hornetgun
 	UTIL_PrecacheOtherWeapon("weapon_hornetgun");
 
+	// CS2HL weapons
+	extern void CS2HL_PrecacheWeapons();
+	CS2HL_PrecacheWeapons();
+
 	if (g_pGameRules->IsDeathmatch())
 	{
 		UTIL_PrecacheOther("weaponbox"); // container for dropped deathmatch weapons

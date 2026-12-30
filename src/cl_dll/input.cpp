@@ -371,6 +371,9 @@ int DLLEXPORT HUD_Key_Event(int down, int keynum, const char* pszCurrentBinding)
 {
 	//	RecClKeyEvent(down, keynum, pszCurrentBinding);
 
+	if (gHUD.m_CS2HL.KeyInput(0 != down, keynum, pszCurrentBinding))
+		return 0;
+
 	if (gViewPort)
 		return static_cast<int>(gViewPort->KeyInput(0 != down, keynum, pszCurrentBinding));
 

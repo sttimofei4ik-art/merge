@@ -29,6 +29,7 @@
 #include "animation.h"
 #include "weapons.h"
 #include "func_break.h"
+#include "cs2hl_econ.h"
 
 extern Vector VecBModelOrigin(entvars_t* pevBModel);
 
@@ -597,6 +598,7 @@ void CBaseMonster::Killed(entvars_t* pevAttacker, int iGib)
 	}
 
 	Remember(bits_MEMORY_KILLED);
+	CS2HL_OnMonsterKilled(pev, pevAttacker);
 
 	// clear the deceased's sound channels.(may have been firing or reloading when killed)
 	EMIT_SOUND(ENT(pev), CHAN_WEAPON, "common/null.wav", 1, ATTN_NORM);
@@ -838,6 +840,8 @@ bool CBaseMonster::TakeDamage(entvars_t* pevInflictor, entvars_t* pevAttacker, f
 
 	if (0 == pev->takedamage)
 		return false;
+
+	CS2HL_OnDamageToVictim(pev, pevAttacker, flDamage);
 
 	if (!IsAlive())
 	{

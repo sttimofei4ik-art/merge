@@ -65,4 +65,7 @@ void LinkUserMessages()
 	gmsgStatusValue = REG_USER_MSG("StatusValue", 3);
 
 	gmsgWeapons = REG_USER_MSG("Weapons", 8);
+	gmsgCS2HLMoney = REG_USER_MSG("CS2HLMoney", 8);
+	gmsgCS2HLResult = REG_USER_MSG("CS2HLResult", 2);
+	gmsgCS2HLMode = REG_USER_MSG("CS2HLMode", 1);
 }

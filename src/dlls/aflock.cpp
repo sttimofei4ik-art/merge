@@ -20,6 +20,7 @@
 #include "cbase.h"
 #include "monsters.h"
 #include "squadmonster.h"
+#include "cs2hl_econ.h"
 
 #define AFLOCK_MAX_RECRUIT_RADIUS 1024
 #define AFLOCK_FLY_SPEED 125
@@ -280,6 +281,7 @@ void CFlockingFlyer::MakeSound()
 //=========================================================
 void CFlockingFlyer::Killed(entvars_t* pevAttacker, int iGib)
 {
+	CS2HL_OnMonsterKilled(pev, pevAttacker);
 	CFlockingFlyer* pSquad;
 
 	pSquad = (CFlockingFlyer*)m_pSquadLeader;

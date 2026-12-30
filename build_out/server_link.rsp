@@ -1,7 +1,9 @@
 -m32
 -shared
+-s
 -static-libgcc
 -static-libstdc++
+-Wl,--gc-sections
 -o
 D:/merge/build_out/hl.dll
 -Wl,--kill-at
@@ -113,6 +115,8 @@ D:/merge/build_out/obj/server/pm_shared_pm_debug.o
 D:/merge/build_out/obj/server/pm_shared_pm_math.o
 D:/merge/build_out/obj/server/pm_shared_pm_shared.o
 D:/merge/build_out/obj/server/public_interface.o
+D:/merge/build_out/obj/server/dlls_cs2hl_econ.o
+D:/merge/build_out/obj/server/dlls_cs2hl_weapon.o
 D:/merge/tools/mingw_hl.def
 -luser32
 -lkernel32

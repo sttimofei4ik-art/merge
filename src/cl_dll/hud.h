@@ -29,6 +29,7 @@
 #include "common_types.h"
 #include "cl_dll.h"
 #include "ammo.h"
+#include "../common/cs2hl_shared.h"
 
 #define DHN_DRAWZERO 1
 #define DHN_2DIGITS 2
@@ -486,6 +487,42 @@ private:
 //
 
 
+class CHudCS2HL : public CHudBase
+{
+public:
+	bool Init() override;
+	bool VidInit() override;
+	bool Draw(float flTime) override;
+	void Reset() override;
+	bool KeyInput(bool down, int keynum, const char* pszCurrentBinding);
+	int MsgFunc_CS2HLMoney(const char* pszName, int iSize, void* pbuf);
+	int MsgFunc_CS2HLResult(const char* pszName, int iSize, void* pbuf);
+	int MsgFunc_CS2HLMode(const char* pszName, int iSize, void* pbuf);
+
+private:
+	void DrawMoney(float flTime);
+	void DrawMenu(float flTime);
+	void DrawSettings(float flTime);
+	void DrawToast(float flTime);
+	void SwitchCategory();
+	void MoveSelection(int dir);
+	void BuySelected();
+	void ToggleMode();
+
+	int m_iMoney = 0;
+	int m_iDelta = 0;
+	float m_flDeltaUntil = 0.0f;
+	int m_iMode = 1;
+	bool m_bMenuOpen = false;
+	bool m_bSettingsOpen = false;
+	int m_iCategory = 0;
+	int m_iSelected = 0;
+	int m_iResultCode = -1;
+	int m_iResultItem = 0;
+	float m_flResultUntil = 0.0f;
+	HSPRITE m_hIcons[cs2hl::MENU_ITEM_COUNT] = {};
+};
+
 class CHud
 {
 private:
@@ -576,6 +613,7 @@ public:
 	CHudAmmoSecondary m_AmmoSecondary;
 	CHudTextMessage m_TextMessage;
 	CHudStatusIcons m_StatusIcons;
+	CHudCS2HL m_CS2HL;
 
 	void Init();
 	void VidInit();

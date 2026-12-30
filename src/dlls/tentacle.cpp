@@ -25,6 +25,7 @@
 #include "monsters.h"
 #include "weapons.h"
 #include "soundent.h"
+#include "cs2hl_econ.h"
 
 
 #define ACT_T_IDLE 1010
@@ -1025,6 +1026,7 @@ bool CTentacle::TakeDamage(entvars_t* pevInflictor, entvars_t* pevAttacker, floa
 
 void CTentacle::Killed(entvars_t* pevAttacker, int iGib)
 {
+	CS2HL_OnMonsterKilled(pev, pevAttacker);
 	m_iGoalAnim = TENTACLE_ANIM_Pit_Idle;
 	return;
 }

@@ -18,7 +18,12 @@
 // this implementation handles the linking of the engine to the DLL
 //
 
+#ifndef NO_VGUI
 #include <SDL2/SDL_messagebox.h>
+#else
+extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void* hWnd, const char* lpText, const char* lpCaption, unsigned int uType);
+#define CS2HL_MB_ICONERROR 0x00000010u
+#endif
 
 #include "hud.h"
 #include "cl_util.h"
@@ -126,9 +131,16 @@ static bool CL_InitClient()
 
 	if (UTIL_IsValveGameDirectory())
 	{
+#ifndef NO_VGUI
 		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Fatal Error",
 			"This mod has detected that it is being run from a Valve game directory which is not supported\n"
 			"Run this mod from its intended location\n\nThe game will now shut down", nullptr);
+#else
+		MessageBoxA(NULL,
+			"This mod has detected that it is being run from a Valve game directory which is not supported\n"
+			"Run this mod from its intended location\n\nThe game will now shut down",
+			"Fatal Error", CS2HL_MB_ICONERROR);
+#endif
 		return false;
 	}
 
